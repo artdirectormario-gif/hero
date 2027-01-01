@@ -99,6 +99,9 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   transform:translate3d(calc((1 - var(--p,1)) * -52vw),0,0);opacity:calc(.12 + .88 * var(--p,1))}
 @media (max-width:860px){
   .beyond{min-height:62vh;padding:clamp(3.5rem,14vw,6rem) var(--pad)}
+  .by-line{transform:scale(calc(.93 + var(--p,1) * .09))}
+  .by-line em{font-size:1.72rem}
+  .by-line b{font-size:1.32rem}
   .about{background-attachment:scroll;background-size:100% auto;background-position:50% 0;background-repeat:no-repeat}
   .about::before{background:linear-gradient(180deg,rgba(11,11,12,.6) 0%,rgba(11,11,12,.88) 16%,rgba(11,11,12,1) 32%)}
   .ab-lead,.ab-phil{grid-template-columns:1fr}
