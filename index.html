@@ -122,6 +122,11 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 @keyframes glB{0%{opacity:.75;transform:translate3d(9px,-3px,0);clip-path:inset(62% 0 10% 0)}22%{transform:translate3d(-10px,4px,0);clip-path:inset(12% 0 58% 0)}44%{transform:translate3d(12px,-2px,0);clip-path:inset(46% 0 26% 0)}66%{transform:translate3d(-7px,3px,0);clip-path:inset(6% 0 74% 0)}88%{transform:translate3d(4px,2px,0);clip-path:inset(58% 0 22% 0)}100%{opacity:0;transform:none;clip-path:inset(0 0 100% 0)}}
 @media (prefers-reduced-motion:reduce){.proj__ghead.is-glitch h3 span,.proj__ghead.is-glitch h3 span::before,.proj__ghead.is-glitch h3 span::after{animation:none}}
 .proj__ghead.is-hidden{display:none}
+.contact{position:relative;z-index:1;border-top:1px solid #ffffff14;padding:0 var(--pad) clamp(3rem,7vw,6rem);text-align:center}
+.contact__body{display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,2.6vw,2.2rem);opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .95s cubic-bezier(.16,.8,.24,1)}
+.contact__body.is-in{opacity:1;transform:none}
+.contact .meta{justify-content:center;text-align:center}
+@media (prefers-reduced-motion:reduce){.contact__body{opacity:1;transform:none;transition:none}}
 .proj__item.is-hidden{display:none}
 .proj__stick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.5rem);max-width:1180px;margin:0 auto}
 .proj__item{margin:0;border:1px solid #ffffff1f;border-radius:25px;overflow:hidden;background:#111;position:relative;
@@ -432,6 +437,13 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   </div>
 </section>
 
+<section class="contact" id="contact">
+  <div class="proj__ghead"><h3><span data-t="Contact Us">Contact Us</span><i>.</i></h3></div>
+  <div class="contact__body">
+    <a class="cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Start a Project</a>
+    <div class="meta"><span>Mansoura, EG</span><a href="mailto:romariomaher@gmail.com">romariomaher@gmail.com</a><a href="https://www.behance.net/romariomahe1994" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201019627129" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</section>
 
 <script>
 (function(){
@@ -465,6 +477,13 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   if(ghHeads.length&&'IntersectionObserver' in window){
     var ghIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var g=e.target;g.classList.add('is-glitch');setTimeout(function(){g.classList.remove('is-glitch');},960);ghIO.unobserve(g);}});},{threshold:.4});
     ghHeads.forEach(function(g){ghIO.observe(g);});
+  }
+  var cBody=document.querySelector('.contact__body');
+  if(cBody){
+    if('IntersectionObserver' in window){
+      var cIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');cIO.unobserve(e.target);}});},{threshold:.25,rootMargin:'0px 0px -12% 0px'});
+      cIO.observe(cBody);
+    } else { cBody.classList.add('is-in'); }
   }
   var byWords=[];
   if(bySec){bySec.querySelectorAll('.by-line b,.by-line em').forEach(function(ln,li){ln.querySelectorAll('.w').forEach(function(w,wi){byWords.push({el:w,li:li,wi:wi});});});}
