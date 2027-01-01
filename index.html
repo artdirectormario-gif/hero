@@ -357,13 +357,13 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     hero.style.setProperty('--rr',(12+Math.min(1,b*3.0)*4000).toFixed(0)+'px');
     if(bySec){
       var rb=bySec.getBoundingClientRect();
-      var pb=clamp((innerHeight*0.9-rb.top)/(innerHeight*0.55),0,1);
+      var pb=clamp((innerHeight*0.92-rb.top)/(innerHeight*0.92),0,1);
       bySec.style.setProperty('--p',pb.toFixed(3));
-      bySec.style.setProperty('--pc',clamp((pb-0.55)/0.45,0,1).toFixed(3));
+      bySec.style.setProperty('--pc',clamp((pb-0.74)/0.24,0,1).toFixed(3));
       for(var bi=0;bi<byWords.length;bi++){
         var W=byWords[bi];
-        var st=0.08+W.li*0.14+W.wi*0.10;
-        var wp=clamp((pb-st)/0.26,0,1);
+        var st=0.07+W.li*0.16+W.wi*0.13;
+        var wp=clamp((pb-st)/0.30,0,1);
         var flick=1;
         if(wp>0&&wp<0.92){
           var sv=Math.sin(pb*61+W.wi*7.3+W.li*3.1)*43758.5453;
