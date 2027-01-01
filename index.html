@@ -108,6 +108,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   transition:opacity .6s ease,transform .95s cubic-bezier(.16,.8,.24,1),border-color .4s;will-change:transform,opacity}
 .proj__item.is-in{opacity:1;transform:perspective(1100px) translate3d(0,0,0) scale(1)}
 @media (prefers-reduced-motion:reduce){.proj__item{opacity:1;transform:none;transition:none}}
+.proj__item a.noli{cursor:default}
 .proj__item a{display:block;position:relative;line-height:0;height:var(--cardh);overflow:hidden;border-radius:24px}
 .proj__item.pan img{width:100%;height:auto;object-fit:unset;transform:translateY(0);transition:transform 6s cubic-bezier(.25,.6,.35,1)}
 .proj__item.pan:hover img{transform:translateY(calc(-100% + var(--cardh)))}
@@ -357,6 +358,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     <figure class="proj__item pan" data-cat="websites"><a href="https://zaad-sa.com/" target="_blank" rel="noopener"><img src="assets/t1.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="websites"><a href="https://relef.sa/ar/" target="_blank" rel="noopener"><img src="assets/t3.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="websites"><a href="https://artdirectormario-gif.github.io/arwaa-almaqam/" target="_blank" rel="noopener"><img src="assets/t2.jpg" alt=""></a></figure>
+    <figure class="proj__item pan" data-cat="websites"><a class="noli"><img src="assets/o1.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="websites"><a href="https://www.behance.net/gallery/238927223/Bareeq-Website-UI" target="_blank" rel="noopener"><img src="assets/j3.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="websites"><a href="https://www.behance.net/gallery/237727233/Tech-Time-website" target="_blank" rel="noopener"><img src="assets/j4.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="websites"><a href="https://www.behance.net/gallery/245178621/Salla-website" target="_blank" rel="noopener"><img src="assets/j2.jpg" alt=""></a></figure>
