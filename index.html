@@ -96,7 +96,10 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .beyond::after{content:"";position:absolute;left:50%;top:0;width:1px;height:clamp(2rem,6vw,4.5rem);transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,79,43,.75),rgba(255,79,43,0))}
 .by-line{position:relative;z-index:1;margin:0;width:100%;text-align:center;transform-origin:50% 50%;transform:scale(calc(.9 + var(--p,1) * .16));will-change:transform}
 .by-line b,.by-line em{display:block;white-space:nowrap;font-weight:800;will-change:transform}
-.by-line .w{display:inline-block;will-change:opacity,transform}
+.by-line .w{position:relative;display:inline-block;will-change:opacity,transform}
+.by-line .w::before,.by-line .w::after{content:attr(data-t);position:absolute;left:0;top:0;pointer-events:none;opacity:0;will-change:transform,clip-path}
+.by-line .w::before{color:var(--orange);opacity:var(--go,0);transform:translate3d(var(--gx1,0),var(--gy1,0),0);clip-path:inset(var(--c1,0%) 0 var(--c2,0%) 0)}
+.by-line .w::after{color:#fff;opacity:calc(var(--go,0) * .85);transform:translate3d(var(--gx2,0),var(--gy2,0),0);clip-path:inset(var(--c3,0%) 0 var(--c4,0%) 0)}
 .by-line b{color:var(--white);font-size:clamp(1.45rem,4.4vw,3.5rem);line-height:1.06;letter-spacing:-.03em;
   }
 .by-line em{font-style:normal;color:var(--orange);font-size:clamp(1.95rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.04em;margin-top:.12em;
@@ -316,7 +319,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 <div class="beyond-track">
 <section class="beyond" id="beyond">
-  <h2 class="by-line"><b><span class="w">Beyond</span> <span class="w">The</span> <span class="w">Screen.</span></b><em><span class="w">Beyond</span> <span class="w">The</span> <span class="w">Ordinary.</span></em></h2>
+  <h2 class="by-line"><b><span class="w" data-t="Beyond">Beyond</span> <span class="w" data-t="The">The</span> <span class="w" data-t="Screen.">Screen.</span></b><em><span class="w" data-t="Beyond">Beyond</span> <span class="w" data-t="The">The</span> <span class="w" data-t="Ordinary.">Ordinary.</span></em></h2>
   <a class="cta by-cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Start a Project</a>
 </section>
 </div>
@@ -375,15 +378,22 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
         }
         W.el.style.opacity=(wp*flick).toFixed(3);
         var j=1-wp;
-        if(j>0.001){
-          var jx=(Math.sin(pb*131+W.wi*3.7)*4.2*j);
-          var jy=(Math.cos(pb*113+W.wi*4.3)*2.6*j);
-          var gx=(Math.sin(pb*97+W.wi*5.1)*0.5+0.5)*16*j;
-          W.el.style.transform='translate3d('+jx.toFixed(2)+'px,'+jy.toFixed(2)+'px,0)';
-          W.el.style.textShadow=gx.toFixed(1)+'px 0 rgba(255,79,43,.9),'+(-gx).toFixed(1)+'px 0 rgba(255,255,255,.32)';
+        if(j>0.02){
+          var st2=Math.floor(pb*150);
+          var rnd=function(k){var v=Math.sin(st2*127.1+W.wi*311.7+k*57.3)*43758.5453;return v-Math.floor(v)};
+          W.el.style.setProperty('--go',(0.55+0.45*j).toFixed(2));
+          W.el.style.setProperty('--gx1',(-(5+rnd(1)*16)*j).toFixed(1)+'px');
+          W.el.style.setProperty('--gy1',((rnd(2)-0.5)*7*j).toFixed(1)+'px');
+          W.el.style.setProperty('--gx2',((5+rnd(3)*16)*j).toFixed(1)+'px');
+          W.el.style.setProperty('--gy2',((rnd(4)-0.5)*7*j).toFixed(1)+'px');
+          W.el.style.setProperty('--c1',(rnd(5)*46).toFixed(0)+'%');
+          W.el.style.setProperty('--c2',(rnd(6)*46).toFixed(0)+'%');
+          W.el.style.setProperty('--c3',(rnd(7)*46).toFixed(0)+'%');
+          W.el.style.setProperty('--c4',(rnd(8)*46).toFixed(0)+'%');
+          W.el.style.transform='translate3d('+((rnd(9)-0.5)*6*j).toFixed(2)+'px,'+((rnd(10)-0.5)*4*j).toFixed(2)+'px,0)';
         }else{
+          W.el.style.setProperty('--go','0');
           W.el.style.transform='translate3d(0,0,0)';
-          W.el.style.textShadow='none';
         }
       }
     }
