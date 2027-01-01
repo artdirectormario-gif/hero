@@ -105,8 +105,8 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .proj__item.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.proj__item{opacity:1;transform:none;transition:none}}
 .proj__item a{display:block;position:relative;line-height:0}
-.proj__item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
-.proj__item:hover img{transform:scale(1.04)}
+.proj__item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}
+.proj__item:hover img{transform:scale(1.09);filter:brightness(1.06)}
 .proj__item:hover{border-color:#ff4f2b66}
 .proj__item:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0000 55%,#00000066);opacity:0;transition:opacity .4s;pointer-events:none}
 .proj__item:hover:after{opacity:1}
