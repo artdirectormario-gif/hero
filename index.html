@@ -101,10 +101,11 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   font-family:inherit;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:background .25s,border-color .25s,color .25s}
 .pf:hover{background:#ffffff14;border-color:#ffffff40}
 .pf.is-active{background:var(--orange);border-color:var(--orange);color:#0b0b0c}
-.proj__item.logo{background:#0b0b0c;border-color:#ffffff14}
-.proj__item.logo a{height:auto;aspect-ratio:3/2}
-.proj__item.logo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.proj__item.logo:hover{border-color:#ff4f2b99}
+.proj__item.logo{background:#fff;border:0;box-shadow:none}
+.proj__item.logo a{height:auto;aspect-ratio:3/2;background:#fff}
+.proj__item.logo img{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+.proj__item.logo:hover{border:0}
+.proj__item.logo:after{display:none}
 .proj__group{position:relative}
 .proj__ghead{text-align:center;margin:clamp(2.2rem,5vw,4.2rem) 0 clamp(1rem,2vw,1.6rem);will-change:opacity,transform}
 .proj__ghead h3{margin:0 auto;font-weight:800;line-height:.9;letter-spacing:-.045em;color:var(--white);font-size:clamp(3.2rem,11vw,8rem)}
