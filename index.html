@@ -20,7 +20,7 @@
 html{background:var(--black)}
 body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 
-.hero{position:relative;height:400vh;background:var(--black)}
+.hero{position:relative;z-index:1;height:400vh;background:transparent}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
 
 .rows{position:absolute;inset:0;z-index:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;opacity:calc(var(--a) * 2 - .4);pointer-events:none}
@@ -57,7 +57,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .card p{margin:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .card strong{display:block;margin-top:.5rem;font-weight:600;font-size:1.05rem;line-height:1.25;color:var(--white)}
 
-.after{position:relative;background:var(--black);min-height:120vh;padding:14vh var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid #ffffff14}
+.after{position:relative;z-index:1;background:transparent;min-height:120vh;padding:14vh var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid #ffffff14}
 .after h2{margin:0;font-weight:200;font-size:clamp(1.8rem,4.6vw,4rem);line-height:1.06;letter-spacing:-.02em;max-width:22ch}
 .after h2 b{font-weight:800;color:var(--orange)}
 .after .meta{display:flex;gap:2rem;flex-wrap:wrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
@@ -78,7 +78,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 }
 
 /* ---------- stats strip ---------- */
-.strip{background:var(--black);border-top:1px solid #ffffff14;padding:clamp(2.5rem,5vw,4.5rem) var(--pad);display:flex;flex-direction:column;gap:clamp(1.8rem,3.4vw,2.8rem)}
+.strip{position:relative;z-index:1;background:transparent;border-top:1px solid #ffffff14;padding:clamp(2.5rem,5vw,4.5rem) var(--pad);display:flex;flex-direction:column;gap:clamp(1.8rem,3.4vw,2.8rem)}
 .strip-top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
 .strip .label{display:flex;align-items:center;gap:.9em;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
 .strip .label i{width:26px;height:1px;background:var(--orange);display:block}
@@ -97,6 +97,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 </style>
 </head>
 <body>
+<div class="grid"></div>
 <section class="hero" id="hero">
   <div class="stage" id="stage">
     <div class="rows">
