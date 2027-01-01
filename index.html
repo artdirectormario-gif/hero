@@ -104,8 +104,9 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .proj__item.is-hidden{display:none}
 .proj__stick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.5rem);max-width:1180px;margin:0 auto}
 .proj__item{margin:0;border:1px solid #ffffff1f;border-radius:25px;overflow:hidden;background:#111;position:relative;
-  opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .85s cubic-bezier(.2,.7,.2,1),border-color .4s}
-.proj__item.is-in{opacity:1;transform:none}
+  opacity:0;transform:perspective(1100px) translate3d(0,34px,-320px) scale(.92);transform-origin:50% 50%;
+  transition:opacity .6s ease,transform .95s cubic-bezier(.16,.8,.24,1),border-color .4s;will-change:transform,opacity}
+.proj__item.is-in{opacity:1;transform:perspective(1100px) translate3d(0,0,0) scale(1)}
 @media (prefers-reduced-motion:reduce){.proj__item{opacity:1;transform:none;transition:none}}
 .proj__item a{display:block;position:relative;line-height:0;height:var(--cardh);overflow:hidden;border-radius:24px}
 .proj__item.pan img{width:100%;height:auto;object-fit:unset;transform:translateY(0);transition:transform 6s cubic-bezier(.25,.6,.35,1)}
