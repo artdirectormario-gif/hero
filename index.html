@@ -202,7 +202,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     hero.style.setProperty('--b',b.toFixed(4));
     var vw=innerWidth, vh=innerHeight, rE=(vw<=760? vw*.42 : vh*.30);
     var cs=Math.min(1,b*2.4);
-    var ixA=a*vw*.21, iyA=a*vh*.19, ixB=Math.max(0,(vw-2*rE)/2), iyB=Math.max(0,(vh-2*rE)/2);
+    var mob=vw<=760, ixA=a*vw*(mob?.07:.21), iyA=a*vh*(mob?.20:.19), ixB=Math.max(0,(vw-2*rE)/2), iyB=Math.max(0,(vh-2*rE)/2);
     hero.style.setProperty('--ix',(ixA+cs*(ixB-ixA)).toFixed(1)+'px');
     hero.style.setProperty('--iy',(iyA+cs*(iyB-iyA)).toFixed(1)+'px');
     hero.style.setProperty('--rr',(12+Math.min(1,b*3.0)*4000).toFixed(0)+'px');
