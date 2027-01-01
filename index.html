@@ -70,8 +70,9 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .about>*{position:relative;z-index:1}
 .ab-eyebrow{display:flex;align-items:center;gap:.9em;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
 .ab-eyebrow i{width:34px;height:1px;background:var(--orange);display:block}
-.ab-head{margin:0;font-size:clamp(1.85rem,5.2vw,4.2rem);font-weight:800;line-height:.99;letter-spacing:-.03em;color:var(--white);max-width:19ch}
-.ab-head em{font-style:normal;color:var(--orange)}
+.ab-head{margin:0;font-weight:800;line-height:.99;letter-spacing:-.03em;color:var(--white)}
+.ab-kicker{display:block;font-size:clamp(.78rem,1.05vw,.98rem);font-weight:600;letter-spacing:.02em;line-height:1.2;color:var(--white);white-space:nowrap;margin-bottom:clamp(.7rem,1.6vw,1.1rem)}
+.ab-head em{display:block;font-style:normal;color:var(--orange);font-size:clamp(1.95rem,5.6vw,4.6rem);max-width:18ch}
 .ab-lead{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.4rem,4vw,4rem);align-items:start}
 .ab-hi{margin:0 0 .7rem;font-size:clamp(1.1rem,1.9vw,1.55rem);font-weight:700;color:var(--white);letter-spacing:-.015em;line-height:1.2}
 .ab-role{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);line-height:1.9}
@@ -94,10 +95,11 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .beyond::after{content:"";position:absolute;left:50%;top:0;width:1px;height:clamp(2rem,6vw,4.5rem);transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,79,43,.75),rgba(255,79,43,0))}
 .by-line{position:relative;z-index:1;margin:0;width:100%;text-align:center;transform-origin:50% 50%;transform:scale(calc(.9 + var(--p,1) * .16));will-change:transform}
 .by-line b,.by-line em{display:block;white-space:nowrap;font-weight:800;will-change:transform}
+.by-line .w{display:inline-block;will-change:opacity,transform}
 .by-line b{color:var(--white);font-size:clamp(1.45rem,4.4vw,3.5rem);line-height:1.06;letter-spacing:-.03em;
-  transform:translate3d(calc((1 - var(--p,1)) * 52vw),0,0);opacity:calc(.12 + .88 * var(--p,1))}
+  transform:translate3d(calc((1 - var(--p,1)) * 52vw),0,0)}
 .by-line em{font-style:normal;color:var(--orange);font-size:clamp(1.95rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.04em;margin-top:.12em;
-  transform:translate3d(calc((1 - var(--p,1)) * -52vw),0,0);opacity:calc(.12 + .88 * var(--p,1))}
+  transform:translate3d(calc((1 - var(--p,1)) * -52vw),0,0)}
 @media (max-width:860px){
   .beyond{min-height:62vh;padding:clamp(3.5rem,14vw,6rem) var(--pad)}
   .by-line{transform:scale(calc(.93 + var(--p,1) * .07))}
@@ -105,7 +107,8 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   .about::before{background:linear-gradient(180deg,rgba(11,11,12,.6) 0%,rgba(11,11,12,.88) 16%,rgba(11,11,12,1) 32%)}
   .ab-lead,.ab-phil{grid-template-columns:1fr}
   .ab-list{grid-template-columns:1fr}
-  .ab-head{max-width:14ch}
+  .ab-head em{max-width:13ch;font-size:1.95rem}
+  .ab-kicker{font-size:.72rem;letter-spacing:0}
   .ab-quote{max-width:16ch}
 }
 @media (prefers-reduced-motion: reduce){
@@ -280,7 +283,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 <section class="about" id="about">
   <div class="ab-eyebrow"><i></i>About</div>
-  <h2 class="ab-head">I Don’t Follow Digital Trends. <em>I Design What Comes Next</em></h2>
+  <h2 class="ab-head"><span class="ab-kicker">I Don’t Follow Digital Trends.</span><em>I Design What Comes Next</em></h2>
   <div class="ab-lead">
     <div>
       <p class="ab-hi">Hi, I’m Romario Maher</p>
@@ -310,7 +313,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 </section>
 
 <section class="beyond" id="beyond">
-  <h2 class="by-line"><b>Beyond The Screen.</b><em>Beyond The Ordinary.</em></h2>
+  <h2 class="by-line"><b><span class="w">Beyond</span> <span class="w">The</span> <span class="w">Screen.</span></b><em><span class="w">Beyond</span> <span class="w">The</span> <span class="w">Ordinary.</span></em></h2>
   <a class="cta by-cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Start a Project</a>
 </section>
 
@@ -324,7 +327,8 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   var hero=document.getElementById('hero'),stage=document.getElementById('stage');
   var circle=document.getElementById('circle'),cimgs=document.querySelectorAll('.circimg');
   var bySec=document.querySelector('.beyond');
-  var byL=bySec?bySec.querySelectorAll('.by-line b,.by-line em'):[];
+  var byWords=[];
+  if(bySec){bySec.querySelectorAll('.by-line b,.by-line em').forEach(function(ln,li){ln.querySelectorAll('.w').forEach(function(w,wi){byWords.push({el:w,li:li,wi:wi});});});}
   var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 
   function progress(){
@@ -356,13 +360,17 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
       var pb=clamp((innerHeight*0.9-rb.top)/(innerHeight*0.55),0,1);
       bySec.style.setProperty('--p',pb.toFixed(3));
       bySec.style.setProperty('--pc',clamp((pb-0.55)/0.45,0,1).toFixed(3));
-      for(var bi=0;bi<byL.length;bi++){
-        var el=byL[bi], flick=1;
-        if(pb<0.9){
-          var sv=Math.sin(pb*(58+bi*19)+bi*2.7)*43758.5453;
-          flick=((sv-Math.floor(sv))>0.32)?1:0.14;
+      for(var bi=0;bi<byWords.length;bi++){
+        var W=byWords[bi];
+        var st=0.08+W.li*0.14+W.wi*0.10;
+        var wp=clamp((pb-st)/0.26,0,1);
+        var flick=1;
+        if(wp>0&&wp<0.92){
+          var sv=Math.sin(pb*61+W.wi*7.3+W.li*3.1)*43758.5453;
+          flick=((sv-Math.floor(sv))>0.30)?1:0.12;
         }
-        el.style.opacity=((0.12+0.88*pb)*flick).toFixed(3);
+        W.el.style.opacity=(wp*flick).toFixed(3);
+        W.el.style.transform='translate3d(0,'+((1-wp)*0.3).toFixed(3)+'em,0)';
       }
     }
 
