@@ -125,10 +125,12 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .contact{position:relative;z-index:1;border-top:1px solid #ffffff14;padding:0 var(--pad) clamp(3rem,7vw,6rem);text-align:center}
 .contact__body{display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,2.6vw,2.2rem);opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .95s cubic-bezier(.16,.8,.24,1)}
 .contact__body.is-in{opacity:1;transform:none}
+.contact .proj__ghead{min-height:auto;padding:clamp(3rem,8vw,6rem) 0 clamp(1.2rem,2.4vw,2rem)}
 .contact__icons{display:flex;justify-content:center;gap:clamp(.8rem,1.6vw,1.2rem);flex-wrap:wrap}
 .cic{width:clamp(52px,6vw,64px);height:clamp(52px,6vw,64px);border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff26;background:#ffffff06;color:#fff;transition:background .3s,border-color .3s,color .3s,transform .3s,box-shadow .45s}
 .cic svg{width:42%;height:42%;fill:currentColor;display:block}
 .cic:hover{background:var(--orange);border-color:var(--orange);color:#0b0b0c;transform:translateY(-3px);box-shadow:0 14px 32px -10px rgba(255,79,43,.6),0 0 44px 0 rgba(255,79,43,.3)}
+.thanks{margin:clamp(3rem,7vw,6rem) 0 0;font-size:clamp(.85rem,1.4vw,1.05rem);letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
 .contact__loc{margin:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 @media (prefers-reduced-motion:reduce){.contact__body{opacity:1;transform:none;transition:none}}
 .proj__item.is-hidden{display:none}
@@ -453,6 +455,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     </div>
     <p class="contact__loc">Mansoura, EG</p>
   </div>
+  <p class="thanks">Thank You For Watching</p>
 </section>
 
 <script>
@@ -478,6 +481,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     var vh=window.innerHeight||800;
     ghHeads.forEach(function(g){
       var r=g.getBoundingClientRect();
+      if(g.closest('.contact')){g.style.opacity=1;g.style.transform='none';return;}
       var t=Math.max(0,Math.min(1,(r.top+r.height*.35)/(vh*.62)));
       g.style.opacity=t.toFixed(3);
       g.style.transform='translate3d(0,'+(-46*(1-t)).toFixed(1)+'px,0)';
