@@ -44,7 +44,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   box-shadow:0 0 0 1px #ffffff26,0 30px 80px -20px #000000cc}
 .circle img{position:absolute;left:0;top:0;width:100vw;height:100vh;object-fit:cover;object-position:50% 45%;will-change:transform}
 
-.copy{position:absolute;z-index:2;inset:auto 0 0 0;opacity:calc(1 - var(--b) * .95);padding:var(--pad);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:1.05rem;pointer-events:none}
+.copy{position:absolute;z-index:2;inset:auto 0 0 0;opacity:clamp(0,calc(1 - var(--b,0) * 1.25),1);padding:var(--pad);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:1.05rem;pointer-events:none}
 .eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--white);opacity:.9;display:flex;gap:.9em;align-items:center}
 .eyebrow i{width:26px;height:1px;background:var(--orange);display:inline-block;font-style:normal}
 .name{font-size:clamp(2rem,6.2vw,5.2rem);font-weight:800;line-height:.88;letter-spacing:-.025em;text-align:left}
@@ -52,8 +52,8 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .hint{position:absolute;z-index:2;opacity:calc(1 - var(--a) * 2.4);right:var(--pad);top:calc(var(--pad) + 4px);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:right}
 
 .wipe{display:none}
-.card{position:absolute;z-index:4;left:0;right:0;top:57%;padding:0 6vw;display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center;pointer-events:none;
-  transform:translateY(calc((1 - var(--b,0)) * 14px));opacity:clamp(0,calc(var(--b,0) * 1.4 - .35),1)}
+.card{position:absolute;z-index:4;left:0;right:0;top:62%;padding:0 6vw;display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center;pointer-events:none;
+  transform:translateY(calc((1 - var(--b,0)) * 18px)) scale(calc(.86 + var(--b,0) * .14));opacity:clamp(0,calc(var(--b,0) * 1.4 - .35),1)}
 .card p{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--white)}
 .card strong{font-size:clamp(2.1rem,5.4vw,4.2rem);font-weight:800;line-height:.94;letter-spacing:-.035em;color:var(--orange)}
 .card .cta{margin-top:.45rem;pointer-events:auto}
@@ -138,8 +138,25 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 @media (max-width:760px){
   .copy{opacity:clamp(0,calc(1 - var(--b,0) * 2.4),1)}
-  .card{top:55%;opacity:clamp(0,calc((var(--b,0) - .5) * 4),1)}
+  .card{top:60%;opacity:clamp(0,calc((var(--b,0) - .5) * 4),1)}
 }
+
+.card strong.magic{position:relative;display:inline-block;color:var(--orange);
+  background:linear-gradient(100deg,#FF4F2B 0%,#FF4F2B 34%,#FFC98A 46%,#FFF8EC 52%,#FF9A4D 60%,#FF4F2B 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:sheen 7s linear infinite, magicGlow 4.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 24px rgba(255,79,43,.5))}
+@keyframes sheen{0%{background-position:130% 0}100%{background-position:-70% 0}}
+@keyframes magicGlow{0%,100%{filter:drop-shadow(0 0 18px rgba(255,79,43,.38))}50%{filter:drop-shadow(0 0 34px rgba(255,130,55,.7))}}
+.magic .streaks{position:absolute;left:-14%;top:-70%;width:128%;height:240%;pointer-events:none;mix-blend-mode:screen}
+.magic .streaks svg{width:100%;height:100%;overflow:visible}
+.magic .s-glow{fill:none;stroke:url(#mg);stroke-width:18;filter:blur(9px);opacity:1;stroke-linecap:round;stroke-dasharray:170 1000;animation:travel 3.6s linear infinite}
+.magic .s-core{fill:none;stroke:url(#mg);stroke-width:3;stroke-linecap:round;opacity:1;stroke-dasharray:170 1000;animation:travel 3.6s linear infinite}
+.magic .s-glow.b,.magic .s-core.b{animation-duration:4.9s;animation-delay:-1.5s}
+@keyframes travel{from{stroke-dashoffset:1110}to{stroke-dashoffset:0}}
+.magic .spark{fill:#FFF3DC;filter:blur(.4px)}
+.magic .spark.big{fill:#FFF8EC;opacity:.9;filter:blur(2px)}
+@media (prefers-reduced-motion:reduce){.magic,.magic .s-glow,.magic .s-core{animation:none}}
 </style>
 </head>
 <body>
@@ -186,7 +203,26 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     <div class="wipe"></div>
     <div class="card">
       <p>Where Creativity Meets Code</p>
-      <strong>Magic Happens.</strong>
+      <strong class="magic">Magic Happens.<span class="streaks" aria-hidden="true"><svg viewBox="0 0 620 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="mg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FF4F2B" stop-opacity="0"/>
+            <stop offset=".34" stop-color="#FF7A3C" stop-opacity=".85"/>
+            <stop offset=".5" stop-color="#FFF4DE"/>
+            <stop offset=".68" stop-color="#FF9A4D" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#FF4F2B" stop-opacity="0"/>
+          </linearGradient>
+          <path id="sp1" d="M6,130 C110,38 210,152 330,86 S520,20 614,62"/>
+          <path id="sp2" d="M14,56 C120,148 250,16 372,114 S540,154 610,102"/>
+        </defs>
+        <use href="#sp1" class="s-glow"/><use href="#sp1" class="s-core"/>
+        <use href="#sp2" class="s-glow b"/><use href="#sp2" class="s-core b"/>
+        <circle class="spark" r="2.4"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#sp1"/></animateMotion></circle>
+        <circle class="spark" r="1.7"><animateMotion dur="4.8s" begin="-1.3s" repeatCount="indefinite"><mpath href="#sp2"/></animateMotion></circle>
+        <circle class="spark" r="2"><animateMotion dur="4.2s" begin="-3.1s" repeatCount="indefinite"><mpath href="#sp2"/></animateMotion></circle>
+        <circle class="spark" r="1.4"><animateMotion dur="3.1s" begin="-0.6s" repeatCount="indefinite"><mpath href="#sp1"/></animateMotion></circle>
+        <circle class="spark big" r="3.6"><animateMotion dur="5.6s" begin="-2.7s" repeatCount="indefinite"><mpath href="#sp1"/></animateMotion></circle>
+      </svg></span></strong>
       <a class="cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Contact me</a>
     </div>
   </div>
@@ -253,6 +289,25 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   }
   if(reduced){hero.style.setProperty('--a','1');hero.style.setProperty('--b','0');return;}
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(function(){
+  function fitCap(){
+    var m=document.querySelector('.card strong.magic'), p=document.querySelector('.card p');
+    if(!m||!p) return;
+    p.style.letterSpacing='0px';
+    var tw=m.getBoundingClientRect().width, w=p.getBoundingClientRect().width;
+    var n=(p.textContent||'').trim().length;
+    if(!tw||!w||n<2) return;
+    p.style.letterSpacing=Math.max(0,(tw-w)/n).toFixed(2)+'px';
+  }
+  window.__fitCap=fitCap;
+  addEventListener('load',fitCap);
+  addEventListener('resize',fitCap);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitCap);
+  setTimeout(fitCap,200); setTimeout(fitCap,900);
 })();
 </script>
 </body>
