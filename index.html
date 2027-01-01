@@ -52,8 +52,11 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .hint{position:absolute;z-index:2;opacity:calc(1 - var(--a) * 2.4);right:var(--pad);top:calc(var(--pad) + 4px);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:right}
 
 .wipe{display:none}
-.card{position:absolute;z-index:4;left:50%;top:72%;transform:translate(-50%,-50%) scale(calc(.94 + var(--b) * .06));
-  opacity:calc(var(--b) * 1.4 - .4);width:min(360px,72vw);padding:1.5rem 1.6rem;background:var(--raise);border:1px solid #ffffff1f;border-radius:12px;pointer-events:none}
+.card{position:absolute;z-index:4;left:0;right:0;top:57%;padding:0 6vw;display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center;pointer-events:none;
+  transform:translateY(calc((1 - var(--b,0)) * 14px));opacity:clamp(0,calc(var(--b,0) * 1.4 - .35),1)}
+.card p{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--white)}
+.card strong{font-size:clamp(2.1rem,5.4vw,4.2rem);font-weight:800;line-height:.94;letter-spacing:-.035em;color:var(--orange)}
+.card .cta{margin-top:.45rem;pointer-events:auto}
 .card p{margin:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .card strong{display:block;margin-top:.5rem;font-weight:600;font-size:1.05rem;line-height:1.25;color:var(--white)}
 
@@ -137,7 +140,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 @media (max-width:760px){
   .copy{opacity:clamp(0,calc(1 - var(--b,0) * 2.4),1)}
-  .card{top:78%;opacity:clamp(0,calc((var(--b,0) - .5) * 4),1)}
+  .card{top:55%;opacity:clamp(0,calc((var(--b,0) - .5) * 4),1)}
 }
 </style>
 </head>
@@ -183,7 +186,11 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     </div>
     <div class="hint">Move the cursor</div>
     <div class="wipe"></div>
-    <div class="card"><p>01 — Selected work</p><strong>Branding, campaigns and sites for clinics, stores and studios.</strong></div>
+    <div class="card">
+      <p>Where Creativity Meets Code</p>
+      <strong>Magic Happens.</strong>
+      <a class="cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Contact me</a>
+    </div>
   </div>
 </section>
 
