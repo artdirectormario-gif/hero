@@ -32,8 +32,8 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   clip-path:inset(calc(var(--a) * 19vh) calc(var(--a) * 21vw) calc(var(--a) * 19vh) calc(var(--a) * 21vw) round calc(var(--a) * 12px));
   transform:translate3d(0,calc(var(--b) * -12vh),0) scale(calc(1 - var(--b) * .5));
   transform-origin:50% 50%;will-change:clip-path,transform;overflow:hidden;background:var(--black)}
-.ring{position:absolute;left:50%;top:50%;width:calc(min(30vh,44vw) * 2);height:calc(min(30vh,44vw) * 2);margin:calc(min(30vh,44vw) * -1) 0 0 calc(min(30vh,44vw) * -1);border-radius:50%;border:2px solid var(--orange);opacity:calc(var(--b) * 1.5 - .5);pointer-events:none}
-.win{position:absolute;inset:0;clip-path:circle(calc((1 - var(--b)) * 90vh + var(--b) * min(30vh,44vw)) at 50% 50%)}
+.ring{position:absolute;left:50%;top:50%;width:calc(((1 - var(--b)) * 95vh + var(--b) * var(--rEnd,30vh)) * 2);height:calc(((1 - var(--b)) * 95vh + var(--b) * var(--rEnd,30vh)) * 2);margin:calc(((1 - var(--b)) * 95vh + var(--b) * var(--rEnd,30vh)) * -1) 0 0 calc(((1 - var(--b)) * 95vh + var(--b) * var(--rEnd,30vh)) * -1);border-radius:50%;border:2px solid var(--orange);opacity:calc(var(--b) * 1.5 - .5);pointer-events:none}
+.win{position:absolute;inset:0;clip-path:circle(calc((1 - var(--b)) * 95vh + var(--b) * var(--rEnd,30vh)) at 50% 50%)}
 .frame .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0ce6,#0b0b0cb8 38%,#0b0b0c33 72%,transparent);opacity:calc(var(--a) * 1.6)}
 .scrim2{position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0c66,transparent 35%,#0b0b0c99)}
@@ -74,6 +74,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   .name{text-align:left}
   .hint{display:none}
   .frame .bg,.circle img{object-position:50% 34%}
+  :root{--rEnd:42vw}
   .frame{clip-path:inset(calc(var(--a) * 20vh) calc(var(--a) * 7vw) round calc(var(--a) * 10px))}
 }
 
@@ -94,6 +95,20 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   .logos .chip{height:52px;padding:0 14px}
   .logos img{height:22px;max-width:104px}
 }
+
+/* ---------- background grid ---------- */
+.grid{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.grid::before{content:"";position:absolute;inset:-1px;
+  background-image:
+    radial-gradient(58% 48% at 72% 16%,#ff4f2b10,transparent 72%),
+    radial-gradient(46% 40% at 12% 86%,#ff4f2b0a,transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cpath d='M0 0h200v200H0z' fill='none' stroke='%23ffffff0c' stroke-width='1'/%3E%3Cpath d='M100 93v14M93 100h14' stroke='%23ffffff30' stroke-width='1'/%3E%3C/svg%3E");
+  background-size:100% 100%,100% 100%,200px 200px;
+  background-position:0 0,0 0,100px 100px}
+.grid::after{content:"";position:absolute;left:58%;top:34%;width:min(1180px,96vw);height:min(1180px,96vw);transform:translate(-50%,-50%);border:1px solid #ffffff10;border-radius:50%}
+.copy-left{display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem}
+.cta{display:inline-flex;align-items:center;gap:.6em;padding:.75em 1.25em;border-radius:999px;background:var(--orange);color:#0b0b0c;font-weight:600;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;pointer-events:auto}
+.after a{color:inherit;text-decoration:none;border-bottom:1px solid #ffffff26;padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -116,7 +131,10 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     </div>
 
     <div class="copy">
-      <div class="eyebrow"><i></i>UI/UX Designer &amp; Graphic Designer</div>
+      <div class="copy-left">
+        <div class="eyebrow"><i></i>UI/UX Designer &amp; Graphic Designer</div>
+        <a class="cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Contact me</a>
+      </div>
       <div class="name">Romario<br><em>Maher</em></div>
     </div>
     <div class="hint">Move the cursor</div>
@@ -145,7 +163,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 <section class="after">
   <h2>Design that carries a <b>brand</b>, not just decorates it.</h2>
-  <div class="meta"><span>Mansoura, EG</span><span>romariomaher@gmail.com</span><span>Behance</span><span>+20 101 962 7129</span></div>
+  <div class="meta"><span>Mansoura, EG</span><a href="mailto:romariomaher@gmail.com">romariomaher@gmail.com</a><a href="https://www.behance.net/romariomahe1994" target="_blank" rel="noopener">Behance</a><a href="https://wa.me/201019627129" target="_blank" rel="noopener">WhatsApp</a></div>
 </section>
 
 <script>
