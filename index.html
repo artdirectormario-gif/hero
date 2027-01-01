@@ -53,7 +53,8 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 .wipe{display:none}
 .card{position:absolute;z-index:4;left:0;right:0;top:62%;padding:0 6vw;display:flex;flex-direction:column;align-items:center;gap:1.15rem;text-align:center;pointer-events:none;
-  transform:translateY(calc((1 - var(--d,0)) * 34px)) scale(calc(.52 + var(--d,0) * .58));opacity:var(--d,0)}
+  opacity:var(--d,0)}
+.cardtext{display:flex;flex-direction:column;align-items:center;gap:1.15rem;transform-origin:50% 100%;transform:translateY(calc((1 - var(--d,0)) * 18px)) scale(calc(.52 + var(--d,0) * .58));will-change:transform}
 .card p{margin:0;font-size:clamp(.78rem,1.45vw,1.28rem);font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--white);white-space:nowrap}
 .card strong{font-size:clamp(2.1rem,5.4vw,4.2rem);font-weight:800;line-height:.94;letter-spacing:-.035em;color:var(--orange)}
 .card .cta{margin-top:.45rem;pointer-events:auto}
@@ -199,6 +200,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     <div class="hint">Move the cursor</div>
     <div class="wipe"></div>
     <div class="card">
+      <div class="cardtext">
       <p>Where Creativity Meets Code</p>
       <strong class="magic">Magic Happens.<span class="streaks" aria-hidden="true"><svg viewBox="0 0 620 180" preserveAspectRatio="none">
         <defs>
@@ -220,6 +222,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
         <circle class="spark" r="1.4"><animateMotion dur="3.1s" begin="-0.6s" repeatCount="indefinite"><mpath href="#sp1"/></animateMotion></circle>
         <circle class="spark big" r="3.6"><animateMotion dur="5.6s" begin="-2.7s" repeatCount="indefinite"><mpath href="#sp1"/></animateMotion></circle>
       </svg></span></strong>
+      </div>
       <a class="cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Contact me</a>
     </div>
   </div>
