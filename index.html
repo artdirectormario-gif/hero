@@ -110,6 +110,17 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .proj__ghead{text-align:center;margin:0;min-height:84vh;display:grid;place-items:center;padding:clamp(2rem,5vw,4rem) 0;will-change:opacity,transform}
 .proj__ghead h3{margin:0 auto;font-weight:800;line-height:.9;letter-spacing:-.045em;color:var(--white);font-size:clamp(3.2rem,11vw,8rem)}
 .proj__ghead h3 i{font-style:normal;color:var(--orange)}
+.proj__ghead h3 span{position:relative;display:inline-block}
+.proj__ghead h3 span::before,.proj__ghead h3 span::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;pointer-events:none;opacity:0}
+.proj__ghead h3 span::before{color:var(--orange)}
+.proj__ghead h3 span::after{color:#fff}
+.proj__ghead.is-glitch h3 span{animation:glmain .92s steps(2,end) 1}
+.proj__ghead.is-glitch h3 span::before{animation:glA .92s steps(2,end) 1}
+.proj__ghead.is-glitch h3 span::after{animation:glB .92s steps(2,end) 1}
+@keyframes glmain{0%{transform:translate3d(-7px,0,0);text-shadow:6px 0 rgba(255,79,43,.85),-6px 0 rgba(255,255,255,.5)}20%{transform:translate3d(6px,0,0);text-shadow:-7px 0 rgba(255,79,43,.85),7px 0 rgba(255,255,255,.45)}40%{transform:translate3d(-4px,0,0);text-shadow:4px 0 rgba(255,79,43,.8),-4px 0 rgba(255,255,255,.4)}60%{transform:translate3d(3px,0,0);text-shadow:-3px 0 rgba(255,79,43,.7),3px 0 rgba(255,255,255,.3)}80%{transform:translate3d(-1px,0,0);text-shadow:2px 0 rgba(255,79,43,.4),-2px 0 rgba(255,255,255,.2)}100%{transform:none;text-shadow:none}}
+@keyframes glA{0%{opacity:.9;transform:translate3d(-10px,3px,0);clip-path:inset(8% 0 62% 0)}22%{transform:translate3d(11px,-4px,0);clip-path:inset(54% 0 16% 0)}44%{transform:translate3d(-13px,2px,0);clip-path:inset(28% 0 48% 0)}66%{transform:translate3d(8px,4px,0);clip-path:inset(70% 0 8% 0)}88%{transform:translate3d(-5px,-2px,0);clip-path:inset(18% 0 60% 0)}100%{opacity:0;transform:none;clip-path:inset(0 0 100% 0)}}
+@keyframes glB{0%{opacity:.75;transform:translate3d(9px,-3px,0);clip-path:inset(62% 0 10% 0)}22%{transform:translate3d(-10px,4px,0);clip-path:inset(12% 0 58% 0)}44%{transform:translate3d(12px,-2px,0);clip-path:inset(46% 0 26% 0)}66%{transform:translate3d(-7px,3px,0);clip-path:inset(6% 0 74% 0)}88%{transform:translate3d(4px,2px,0);clip-path:inset(58% 0 22% 0)}100%{opacity:0;transform:none;clip-path:inset(0 0 100% 0)}}
+@media (prefers-reduced-motion:reduce){.proj__ghead.is-glitch h3 span,.proj__ghead.is-glitch h3 span::before,.proj__ghead.is-glitch h3 span::after{animation:none}}
 .proj__ghead.is-hidden{display:none}
 .proj__item.is-hidden{display:none}
 .proj__stick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.5rem);max-width:1180px;margin:0 auto}
@@ -363,7 +374,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 <section class="proj" id="projects">
   <div class="proj__group" data-cat="websites">
-    <div class="proj__ghead"><h3>Websites<i>.</i></h3></div>
+    <div class="proj__ghead"><h3><span data-t="Websites">Websites</span><i>.</i></h3></div>
     <div class="proj__stick">
     <figure class="proj__item pan" data-cat="websites"><a href="https://zaad-sa.com/" target="_blank" rel="noopener"><img src="assets/t1.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="websites"><a href="https://relef.sa/ar/" target="_blank" rel="noopener"><img src="assets/t3.jpg" alt=""></a></figure>
@@ -378,7 +389,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     </div>
   </div>
   <div class="proj__group" data-cat="designs">
-    <div class="proj__ghead"><h3>Designs<i>.</i></h3></div>
+    <div class="proj__ghead"><h3><span data-t="Designs">Designs</span><i>.</i></h3></div>
     <div class="proj__stick">
     <figure class="proj__item pan" data-cat="designs"><a href="https://www.behance.net/gallery/254734357/Not-Coffee" target="_blank" rel="noopener"><img src="assets/k1.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="designs"><a href="https://www.behance.net/gallery/251637215/Product-page-design" target="_blank" rel="noopener"><img src="assets/k2.jpg" alt=""></a></figure>
@@ -388,7 +399,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     </div>
   </div>
   <div class="proj__group" data-cat="logos">
-    <div class="proj__ghead"><h3>Logo<i>.</i></h3></div>
+    <div class="proj__ghead"><h3><span data-t="Logo">Logo</span><i>.</i></h3></div>
     <div class="proj__stick">
     <figure class="proj__item logo" data-cat="logos"><a href="https://www.behance.net/gallery/248625861/logo-folio" target="_blank" rel="noopener"><img src="assets/lg1.jpg" alt="Logo design"></a></figure>
     <figure class="proj__item logo" data-cat="logos"><a href="https://www.behance.net/gallery/248625861/logo-folio" target="_blank" rel="noopener"><img src="assets/lg2.jpg" alt="Logo design"></a></figure>
@@ -451,6 +462,10 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     });
   }
   if(ghHeads.length){window.addEventListener('scroll',ghFade,{passive:true});window.addEventListener('resize',ghFade);ghFade();}
+  if(ghHeads.length&&'IntersectionObserver' in window){
+    var ghIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var g=e.target;g.classList.add('is-glitch');setTimeout(function(){g.classList.remove('is-glitch');},960);ghIO.unobserve(g);}});},{threshold:.4});
+    ghHeads.forEach(function(g){ghIO.observe(g);});
+  }
   var byWords=[];
   if(bySec){bySec.querySelectorAll('.by-line b,.by-line em').forEach(function(ln,li){ln.querySelectorAll('.w').forEach(function(w,wi){byWords.push({el:w,li:li,wi:wi});});});}
   var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
