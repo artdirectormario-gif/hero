@@ -53,7 +53,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 .wipe{display:none}
 .card{position:absolute;z-index:4;left:0;right:0;top:62%;padding:0 6vw;display:flex;flex-direction:column;align-items:center;gap:.75rem;text-align:center;pointer-events:none;
-  transform:translateY(calc((1 - var(--b,0)) * 18px)) scale(calc(.86 + var(--b,0) * .14));opacity:clamp(0,calc(var(--b,0) * 1.4 - .35),1)}
+  transform:translateY(calc((1 - var(--d,0)) * 22px)) scale(calc(.82 + var(--d,0) * .18));opacity:var(--d,0)}
 .card p{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--white)}
 .card strong{font-size:clamp(2.1rem,5.4vw,4.2rem);font-weight:800;line-height:.94;letter-spacing:-.035em;color:var(--orange)}
 .card .cta{margin-top:.45rem;pointer-events:auto}
@@ -138,7 +138,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 
 @media (max-width:760px){
   .copy{opacity:clamp(0,calc(1 - var(--b,0) * 2.4),1)}
-  .card{top:60%;opacity:clamp(0,calc((var(--b,0) - .5) * 4),1)}
+  .card{top:60%}
 }
 
 .card strong.magic{position:relative;display:inline-block;color:var(--orange);
@@ -262,6 +262,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     var a=clamp((cur-.04)/.44,0,1), b=clamp((cur-.66)/.30,0,1);
     hero.style.setProperty('--a',a.toFixed(4));
     hero.style.setProperty('--as',clamp((cur-.04)/.68,0,1).toFixed(4));
+    hero.style.setProperty('--d',clamp((b-.45)/.40,0,1).toFixed(4));
     hero.style.setProperty('--b',b.toFixed(4));
     var vw=innerWidth, vh=innerHeight, rE=(vw<=760? vw*.42 : vh*.30);
     var cs=Math.min(1,b*2.4);
