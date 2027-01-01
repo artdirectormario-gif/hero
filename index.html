@@ -100,7 +100,10 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .proj__bar{width:6rem;height:1px;background:#ffffff26}
 .proj__bar:after{content:"";display:block;height:100%;background:var(--orange);transform:scaleX(var(--p,1));transform-origin:left}
 .proj__stick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.5rem);max-width:1180px;margin:0 auto}
-.proj__item{margin:0;border:1px solid #ffffff1f;overflow:hidden;background:#111;position:relative}
+.proj__item{margin:0;border:1px solid #ffffff1f;overflow:hidden;background:#111;position:relative;
+  opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .85s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.proj__item.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.proj__item{opacity:1;transform:none;transition:none}}
 .proj__item a{display:block;position:relative;line-height:0}
 .proj__item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 22%;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
 .proj__item:hover img{transform:scale(1.04)}
@@ -367,6 +370,10 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   var projItems=projSec?Array.prototype.slice.call(projSec.querySelectorAll('.proj__item')):[];
   var projN=projSec?projSec.querySelector('[data-proj-n]'):null;
   var projLast=-1;
+  if(projItems.length&&'IntersectionObserver' in window){
+    var projIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');projIO.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    projItems.forEach(function(el,i){el.style.transitionDelay=((i%3)*95)+'ms';projIO.observe(el);});
+  }else{projItems.forEach(function(el){el.classList.add('is-in');});}
   var byWords=[];
   if(bySec){bySec.querySelectorAll('.by-line b,.by-line em').forEach(function(ln,li){ln.querySelectorAll('.w').forEach(function(w,wi){byWords.push({el:w,li:li,wi:wi});});});}
   var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
