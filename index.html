@@ -104,6 +104,10 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .proj__item.logo{background:#0b0b0c;border-color:#ffffff14}
 .proj__item.logo img{height:100%;object-fit:contain;object-position:50% 50%}
 .proj__item.logo:hover{border-color:#ff4f2b99}
+.proj__ghead{grid-column:1/-1;margin:clamp(1.6rem,3.4vw,3rem) 0 clamp(.2rem,1vw,.6rem);will-change:opacity,transform}
+.proj__ghead h3{margin:0;font-weight:800;line-height:.9;letter-spacing:-.045em;color:var(--white);font-size:clamp(3.2rem,11vw,8rem)}
+.proj__ghead h3 i{font-style:normal;color:var(--orange)}
+.proj__ghead.is-hidden{display:none}
 .proj__item.is-hidden{display:none}
 .proj__stick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.6vw,1.5rem);max-width:1180px;margin:0 auto}
 .proj__item{margin:0;border:1px solid #ffffff1f;border-radius:25px;overflow:hidden;background:#111;position:relative;
@@ -376,6 +380,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
     <figure class="proj__item pan" data-cat="designs"><a href="https://www.behance.net/gallery/240473397/Logo-socia-media-design-landing-page" target="_blank" rel="noopener"><img src="assets/k3.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="designs"><a href="https://www.behance.net/gallery/214310369/pet-social-project" target="_blank" rel="noopener"><img src="assets/k4.jpg" alt=""></a></figure>
     <figure class="proj__item pan" data-cat="designs"><a href="https://www.behance.net/gallery/227185577/Purification-system" target="_blank" rel="noopener"><img src="assets/k5.jpg" alt=""></a></figure>
+    <div class="proj__ghead" data-cat="logos"><h3>Logo<i>.</i></h3></div>
     <figure class="proj__item logo" data-cat="logos"><a href="https://www.behance.net/gallery/248625861/logo-folio" target="_blank" rel="noopener"><img src="assets/lg1.jpg" alt="Logo design"></a></figure>
     <figure class="proj__item logo" data-cat="logos"><a href="https://www.behance.net/gallery/248625861/logo-folio" target="_blank" rel="noopener"><img src="assets/lg2.jpg" alt="Logo design"></a></figure>
     <figure class="proj__item logo" data-cat="logos"><a href="https://www.behance.net/gallery/248625861/logo-folio" target="_blank" rel="noopener"><img src="assets/lg3.jpg" alt="Logo design"></a></figure>
@@ -416,12 +421,27 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
         el.classList.toggle('is-hidden',!show);
         if(show)el.classList.add('is-in');
       });
+      ghHeads.forEach(function(g){
+        var show=(pfActive===null)||g.getAttribute('data-cat')===pfActive;
+        g.classList.toggle('is-hidden',!show);
+      });
     });
   });
   if(projItems.length&&'IntersectionObserver' in window){
     var projIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');projIO.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     projItems.forEach(function(el,i){el.style.transitionDelay=((i%3)*95)+'ms';projIO.observe(el);});
   }else{projItems.forEach(function(el){el.classList.add('is-in');});}
+  var ghHeads=[].slice.call(document.querySelectorAll('.proj__ghead'));
+  function ghFade(){
+    var vh=window.innerHeight||800;
+    ghHeads.forEach(function(g){
+      var r=g.getBoundingClientRect();
+      var t=Math.max(0,Math.min(1,(r.top+r.height*.35)/(vh*.62)));
+      g.style.opacity=t.toFixed(3);
+      g.style.transform='translate3d(0,'+(-46*(1-t)).toFixed(1)+'px,0)';
+    });
+  }
+  if(ghHeads.length){window.addEventListener('scroll',ghFade,{passive:true});window.addEventListener('resize',ghFade);ghFade();}
   var byWords=[];
   if(bySec){bySec.querySelectorAll('.by-line b,.by-line em').forEach(function(ln,li){ln.querySelectorAll('.w').forEach(function(w,wi){byWords.push({el:w,li:li,wi:wi});});});}
   var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
