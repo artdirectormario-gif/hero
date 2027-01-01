@@ -90,6 +90,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
 .about .meta a{color:inherit;text-decoration:none;border-bottom:1px solid #ffffff26;padding-bottom:2px}
 .beyond{position:relative;z-index:1;border-top:1px solid #ffffff14;padding:clamp(4rem,10vw,8rem) var(--pad);min-height:clamp(420px,80vh,900px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden;
   background:transparent}
+.by-tail{height:38vh}
 .by-cta{margin-top:clamp(1.8rem,3.4vw,2.6rem);align-self:center;pointer-events:auto;
   opacity:calc(.15 + .85 * var(--pc,1));transform:translateY(calc((1 - var(--pc,1)) * 16px))}
 .beyond::after{content:"";position:absolute;left:50%;top:0;width:1px;height:clamp(2rem,6vw,4.5rem);transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,79,43,.75),rgba(255,79,43,0))}
@@ -102,6 +103,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   transform:translate3d(calc((1 - var(--p,1)) * -52vw),0,0)}
 @media (max-width:860px){
   .beyond{min-height:62vh;padding:clamp(3.5rem,14vw,6rem) var(--pad)}
+  .by-tail{height:48vh}
   .by-line{transform:scale(calc(.93 + var(--p,1) * .07))}
   .about{background-attachment:scroll;background-size:100% auto;background-position:50% 0;background-repeat:no-repeat}
   .about::before{background:linear-gradient(180deg,rgba(11,11,12,.6) 0%,rgba(11,11,12,.88) 16%,rgba(11,11,12,1) 32%)}
@@ -316,6 +318,7 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   <h2 class="by-line"><b><span class="w">Beyond</span> <span class="w">The</span> <span class="w">Screen.</span></b><em><span class="w">Beyond</span> <span class="w">The</span> <span class="w">Ordinary.</span></em></h2>
   <a class="cta by-cta" href="https://wa.me/201019627129" target="_blank" rel="noopener">Start a Project</a>
 </section>
+<div class="by-tail" aria-hidden="true"></div>
 
 <script>
 (function(){
