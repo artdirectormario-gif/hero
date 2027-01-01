@@ -134,6 +134,11 @@ body{margin:0;background:var(--black);color:var(--white);font-family:Poppins,sys
   .hstats .logos .chip{height:38px;padding:0 10px}
   .hstats .logos img{height:18px;max-width:76px}
 }
+
+@media (max-width:760px){
+  .copy{opacity:clamp(0,calc(1 - var(--b,0) * 2.4),1)}
+  .card{top:78%;opacity:clamp(0,calc((var(--b,0) - .5) * 4),1)}
+}
 </style>
 </head>
 <body>
